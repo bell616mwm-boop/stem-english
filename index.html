@@ -1113,9 +1113,31 @@
         <button class="opt" id="optShuffle"><img class="btnic" data-icon="shuffle" alt=""><span id="optShuffleLbl"></span></button>
         <button class="opt" id="optUnknown"><img class="btnic" data-icon="target" alt=""><span id="optUnknownLbl"></span></button>
       </div>
-      <div class="filter-row" id="deckChips" style="margin-bottom:12px;"></div>
-      <div class="filter-row" id="grpModeRow" style="margin-bottom:12px;"></div>
-      <div id="chapList"></div>
+      <div id="fieldList"></div>
+    </section>
+
+    <section class="view" id="view-field">
+      <div class="study-head">
+        <button class="back" id="btnFieldBack"><img class="backic" data-icon="back" alt=""></button>
+        <div class="ttl" id="fieldTitle"></div>
+        <div class="cnt" id="fieldCnt"></div>
+      </div>
+      <p class="sec-sub" id="fieldSub"></p>
+      <div id="fieldProg" style="margin:4px 0 12px;"></div>
+      <div id="subfieldList"></div>
+    </section>
+
+    <section class="view" id="view-subfield">
+      <div class="study-head">
+        <button class="back" id="btnSubfieldBack"><img class="backic" data-icon="back" alt=""></button>
+        <div class="ttl" id="subfieldTitle"></div>
+        <div class="cnt" id="subfieldCnt"></div>
+      </div>
+      <p class="sec-sub" id="subfieldSub"></p>
+      <div id="subfieldProg" style="margin:4px 0 12px;"></div>
+      <div class="grp" id="subUnitsHdr"></div>
+      <div id="subUnitList"></div>
+      <div id="subLessons"></div>
     </section>
 
     <section class="view" id="view-unit">
@@ -1410,7 +1432,7 @@ ja:{appTitle:"英語で学ぶ理系",totalWords:"収録",totalKnown:"覚えた",
  heroMid:r=>"残り "+r+" 語",
  heroDone:"全リスト制覇！",
  cta:"学習をはじめる（科目を選ぶ）",secSubjects:"単語リスト",
- secSubjectsSub:"",secLessons:"学習ユニット",lesPractice:"練習問題",lesShow:"答えを見る",lesHide:"答えを隠す",lesDone:"読了",lesDoneBtn:"読み終わった",lesMust:"まず覚える公式・法則",grpCalc:"微積分",grpStem:"理系科目",grpExam:"英語テスト対策",grpTech:"テクノロジー",grpOther:"その他のリスト",grpMath:"数学",grpPhys:"物理学",grpChem:"化学",grpBio:"生物学",grpEarth:"地学",grpInfo:"情報科学・工学",grpCross:"分野横断",unitStudy:"カードで学ぶ",
+ secSubjectsSub:"",secLessons:"学習ユニット",lesPractice:"練習問題",lesShow:"答えを見る",lesHide:"答えを隠す",lesDone:"読了",lesDoneBtn:"読み終わった",lesMust:"まず覚える公式・法則",grpCalc:"微積分",grpStem:"理系科目",grpExam:"英語テスト対策",grpTech:"テクノロジー",grpOther:"その他のリスト",grpMath:"数学",grpPhys:"物理学",grpChem:"化学",grpBio:"生物学",grpEarth:"地学",grpInfo:"情報科学・工学",grpCross:"分野横断",unitStudy:"カードで学ぶ",unitsHdr:"単語ユニット",
  badgeStudy:"学習中",badgeSoon:"準備中",subjDescReady:"分野別ユニット ・ 399語",subjDescSoon:"用語集を準備中",
  knownOf:(k,t)=>k+" / "+t+" 語 覚えた",
  subjNames:["物理 Physics","化学 Chemistry","微積分 Calculus","半導体 Semiconductor"],
@@ -1437,7 +1459,7 @@ ko:{appTitle:"영어로 배우는 이공계",totalWords:"수록",totalKnown:"외
  heroMid:r=>r+"개 남음",
  heroDone:"전 리스트 정복!",
  cta:"학습 시작 (과목 선택)",secSubjects:"단어 리스트",
- secSubjectsSub:"",secLessons:"학습 유닛",lesPractice:"연습 문제",lesShow:"정답 보기",lesHide:"정답 숨기기",lesDone:"완료",lesDoneBtn:"다 읽었어요",lesMust:"먼저 외울 공식·법칙",grpCalc:"미적분",grpStem:"이공계 과목",grpExam:"영어 시험",grpTech:"테크놀로지",grpOther:"기타 리스트",grpMath:"수학",grpPhys:"물리학",grpChem:"화학",grpBio:"생물학",grpEarth:"지구과학",grpInfo:"정보과학·공학",grpCross:"분야 공통",unitStudy:"카드로 학습하기",
+ secSubjectsSub:"",secLessons:"학습 유닛",lesPractice:"연습 문제",lesShow:"정답 보기",lesHide:"정답 숨기기",lesDone:"완료",lesDoneBtn:"다 읽었어요",lesMust:"먼저 외울 공식·법칙",grpCalc:"미적분",grpStem:"이공계 과목",grpExam:"영어 시험",grpTech:"테크놀로지",grpOther:"기타 리스트",grpMath:"수학",grpPhys:"물리학",grpChem:"화학",grpBio:"생물학",grpEarth:"지구과학",grpInfo:"정보과학·공학",grpCross:"분야 공통",unitStudy:"카드로 학습하기",unitsHdr:"단어 유닛",
  badgeStudy:"학습 중",badgeSoon:"준비 중",subjDescReady:"분야별 유닛 ・ 399개",subjDescSoon:"용어집 준비 중",
  knownOf:(k,t)=>k+" / "+t+"개 외움",
  subjNames:["물리 Physics","화학 Chemistry","미적분 Calculus","반도체 Semiconductor"],
@@ -1464,7 +1486,7 @@ zh:{appTitle:"用英语学理工",totalWords:"收录",totalKnown:"已掌握",uni
  heroMid:r=>"还剩 "+r+" 个",
  heroDone:"全部列表通关！",
  cta:"开始学习（选择科目）",secSubjects:"单词列表",
- secSubjectsSub:"",secLessons:"学习单元",lesPractice:"练习题",lesShow:"看答案",lesHide:"隐藏答案",lesDone:"已读",lesDoneBtn:"读完了",lesMust:"先记住的公式与法则",grpCalc:"微积分",grpStem:"理工科目",grpExam:"英语考试",grpTech:"科技",grpOther:"其他列表",grpMath:"数学",grpPhys:"物理学",grpChem:"化学",grpBio:"生物学",grpEarth:"地球科学",grpInfo:"信息科学与工程",grpCross:"跨学科",unitStudy:"用卡片学习",
+ secSubjectsSub:"",secLessons:"学习单元",lesPractice:"练习题",lesShow:"看答案",lesHide:"隐藏答案",lesDone:"已读",lesDoneBtn:"读完了",lesMust:"先记住的公式与法则",grpCalc:"微积分",grpStem:"理工科目",grpExam:"英语考试",grpTech:"科技",grpOther:"其他列表",grpMath:"数学",grpPhys:"物理学",grpChem:"化学",grpBio:"生物学",grpEarth:"地球科学",grpInfo:"信息科学与工程",grpCross:"跨学科",unitStudy:"用卡片学习",unitsHdr:"单词单元",
  badgeStudy:"学习中",badgeSoon:"准备中",subjDescReady:"按领域分单元 ・ 399个",subjDescSoon:"术语表准备中",
  knownOf:(k,t)=>"已掌握 "+k+" / "+t+" 个",
  subjNames:["物理 Physics","化学 Chemistry","微积分 Calculus","半导体 Semiconductor"],
@@ -1491,7 +1513,7 @@ tw:{appTitle:"用英語學理工",totalWords:"收錄",totalKnown:"已掌握",uni
  heroMid:r=>"還剩 "+r+" 個",
  heroDone:"全部列表通關！",
  cta:"開始學習（選擇科目）",secSubjects:"單字列表",
- secSubjectsSub:"",secLessons:"學習單元",lesPractice:"練習題",lesShow:"看答案",lesHide:"隱藏答案",lesDone:"已讀",lesDoneBtn:"讀完了",lesMust:"先記住的公式與法則",grpCalc:"微積分",grpStem:"理工科目",grpExam:"英語考試",grpTech:"科技",grpOther:"其他列表",grpMath:"數學",grpPhys:"物理學",grpChem:"化學",grpBio:"生物學",grpEarth:"地球科學",grpInfo:"資訊科學與工程",grpCross:"跨領域",unitStudy:"用卡片學習",
+ secSubjectsSub:"",secLessons:"學習單元",lesPractice:"練習題",lesShow:"看答案",lesHide:"隱藏答案",lesDone:"已讀",lesDoneBtn:"讀完了",lesMust:"先記住的公式與法則",grpCalc:"微積分",grpStem:"理工科目",grpExam:"英語考試",grpTech:"科技",grpOther:"其他列表",grpMath:"數學",grpPhys:"物理學",grpChem:"化學",grpBio:"生物學",grpEarth:"地球科學",grpInfo:"資訊科學與工程",grpCross:"跨領域",unitStudy:"用卡片學習",unitsHdr:"單字單元",
  badgeStudy:"學習中",badgeSoon:"準備中",subjDescReady:"按領域分單元 ・ 399個",subjDescSoon:"術語表準備中",
  knownOf:(k,t)=>"已掌握 "+k+" / "+t+" 個",
  subjNames:["物理 Physics","化學 Chemistry","微積分 Calculus","半導體 Semiconductor"],
@@ -1518,7 +1540,7 @@ en:{appTitle:"Science in English",totalWords:"Words",totalKnown:"Learned",unit:"
  heroMid:r=>r+" words to go",
  heroDone:"Every list complete!",
  cta:"Start learning (choose a subject)",secSubjects:"Word Lists",
- secSubjectsSub:"",secLessons:"Study units",lesPractice:"Practice",lesShow:"Show answer",lesHide:"Hide answer",lesDone:"Read",lesDoneBtn:"Finished reading",lesMust:"Formulas & laws to memorize first",grpCalc:"Calculus",grpStem:"STEM subjects",grpExam:"English tests",grpTech:"Technology",grpOther:"More lists",grpMath:"Mathematics",grpPhys:"Physics",grpChem:"Chemistry",grpBio:"Biology",grpEarth:"Earth & Space Science",grpInfo:"Information Science & Engineering",grpCross:"Cross-field",unitStudy:"Study with cards",
+ secSubjectsSub:"",secLessons:"Study units",lesPractice:"Practice",lesShow:"Show answer",lesHide:"Hide answer",lesDone:"Read",lesDoneBtn:"Finished reading",lesMust:"Formulas & laws to memorize first",grpCalc:"Calculus",grpStem:"STEM subjects",grpExam:"English tests",grpTech:"Technology",grpOther:"More lists",grpMath:"Mathematics",grpPhys:"Physics",grpChem:"Chemistry",grpBio:"Biology",grpEarth:"Earth & Space Science",grpInfo:"Information Science & Engineering",grpCross:"Cross-field",unitStudy:"Study with cards",unitsHdr:"Word units",
  badgeStudy:"In progress",badgeSoon:"Coming soon",subjDescReady:"Units by field · 399 words",subjDescSoon:"Word list in preparation",
  knownOf:(k,t)=>k+" / "+t+" words learned",
  subjNames:["Physics","Chemistry","Calculus","Semiconductors"],
@@ -9042,6 +9064,9 @@ function show(view){
   if(view==="progress") renderProgress();
   if(view==="daily") renderDaily();
   if(view==="lesson") renderLesson();
+  if(view==="field") renderField();
+  if(view==="subfield") renderSubfield();
+  if(view==="unit") renderUnitList();
 }
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click", ()=>{ se("tap"); show(t.dataset.view); }));
 $("btnStart").addEventListener("click", ()=>{ se("start"); show("daily"); });
@@ -9050,7 +9075,9 @@ $("btnBack").addEventListener("click", ()=>{
   if(typeof sCh==="string" && sCh.indexOf("unit:")===0 && curUnit){ renderUnitList(); show("unit"); return; }
   show("subjects");
 });
-$("btnUnitBack").addEventListener("click", ()=>show("subjects"));
+$("btnUnitBack").addEventListener("click", ()=>show("subfield"));
+$("btnFieldBack").addEventListener("click", ()=>show("subjects"));
+$("btnSubfieldBack").addEventListener("click", ()=>show("field"));
 $("btnUnitStudy").addEventListener("click", ()=>{ if(curUnit) startStudy("unit:"+curUnit.d+":"+curUnit.u); });
 
 /* ---------- home ---------- */
@@ -9066,14 +9093,8 @@ function renderHome(){
     return '<button class="subj" data-deck="'+d+'"><div class="card-head"><span class="subjic-wrap">'+uiIcon(sic)+'</span><div class="card-head-txt"><span class="nm">'+deckName(d)+'</span><span class="badge">'+tot+' '+l.unit+'</span></div></div>'
       + segBar(tot, kn, fl) + '<div class="pt">'+l.knownOf(kn,tot)+(fl?' ・ '+l.failedLbl+' '+fl:'')+((tot-kn-fl)>0?' ・ '+l.stNew+' '+(tot-kn-fl):'')+'</div></button>';
   };
-  const groups = DECK_GROUPS.map(g=>({key:g.key, decks:DECKS.filter(d=>g.decks.indexOf(d)>=0)})).filter(g=>g.decks.length);
-  const covered = {}; groups.forEach(g=>g.decks.forEach(d=>{ covered[d]=1; }));
-  const restDecks = DECKS.filter(d=>!covered[d]);
-  if(restDecks.length) groups.push({key:"grpOther", decks:restDecks});
-  $("subjGrid").innerHTML = groups.length>1
-    ? groups.map(g=>'<div class="grp deck-grp">'+(l[g.key]||"")+'</div><div class="subj-grid">'+g.decks.map(subjCard).join("")+'</div>').join("")
-    : groups.map(g=>g.decks.map(subjCard).join("")).join("");
-  document.querySelectorAll("#subjGrid .subj").forEach(b=>b.addEventListener("click", ()=>{ curDeck = b.dataset.deck; show("subjects"); }));
+  $("subjGrid").innerHTML = '<div class="subj-grid">' + DECK_GROUPS.map(fieldCardHTML).join("") + '</div>';
+  document.querySelectorAll("#subjGrid .subj").forEach(b=>b.addEventListener("click", ()=>openField(b.dataset.field)));
   $("lessonGrid").innerHTML = LESSONS.map(lessonCardHTML).join("");
   document.querySelectorAll("#lessonGrid .lcard").forEach(b=>b.addEventListener("click", ()=>{ se("tap"); openLesson(b.dataset.lesson, "home"); }));
   $("homeKnownBig").textContent = actWeekKnown();
@@ -9215,38 +9236,92 @@ function levelRows(d){
 }
 
 /* ---------- subjects ---------- */
+
+function fieldTotals(g){
+  let tot = 0, kn = 0, fl = 0;
+  g.decks.forEach(d=>{ tot += deckCount(d); kn += deckKnown(d); fl += deckFailed(d); });
+  return {tot: tot, kn: kn, fl: fl};
+}
+function fieldCardHTML(g){
+  const l = L(), t = fieldTotals(g);
+  const fic = {grpMath: "calc", grpPhys: "atom", grpChem: "chem", grpBio: "leaf", grpEarth: "globe", grpInfo: "chip", grpCross: "book", grpExam: "exam"}[g.key] || "book";
+  return '<button class="subj" data-field="'+g.key+'"><div class="card-head"><span class="subjic-wrap">'+uiIcon(fic)+'</span><div class="card-head-txt"><span class="nm">'+(l[g.key]||g.key)+'</span><span class="badge">'+t.tot+' '+l.unit+'</span></div></div>'
+    + segBar(t.tot, t.kn, t.fl) + '<div class="pt">'+l.knownOf(t.kn, t.tot)+(t.fl ? ' ・ '+l.failedLbl+' '+t.fl : '')+((t.tot-t.kn-t.fl)>0 ? ' ・ '+l.stNew+' '+(t.tot-t.kn-t.fl) : '')+'</div></button>';
+}
+let curField = null, curSub = null;
+function fieldGroup(key){ return DECK_GROUPS.filter(g=>g.key===key)[0]; }
+function openField(key){ curField = key; renderField(); show("field"); }
+function subfieldIdxs(d, sf){
+  const e = (SUBFIELDS[d] || []).filter(x=>x[0]===sf)[0];
+  if(!e) return [];
+  const set = {}; e[1].forEach(u=>{ set[u] = 1; });
+  return DECKIDXS[d].filter(i=>set[TERMS[i].u || "general"]);
+}
+function renderField(){
+  if(!curField) return;
+  const l = L(), g = fieldGroup(curField); if(!g) return;
+  const t = fieldTotals(g);
+  $("fieldTitle").textContent = l[g.key] || g.key;
+  $("fieldCnt").textContent = t.kn + " / " + t.tot;
+  $("fieldSub").textContent = t.tot + " " + l.unit + " ・ " + l.knownLine(t.kn, t.tot) + (t.fl ? " ・ " + l.failedLbl + " " + t.fl : "");
+  $("fieldProg").innerHTML = segBar(t.tot, t.kn, t.fl);
+  let rows = "";
+  g.decks.forEach(d=>{
+    (SUBFIELDS[d] || []).forEach(sf=>{
+      const idxs = subfieldIdxs(d, sf[0]);
+      if(!idxs.length) return;
+      const kn = idxs.filter(i=>known.has(i)).length, fl = idxs.filter(i=>failed.has(i)).length;
+      rows += '<button class="chap-row" data-d="'+d+'" data-sf="'+sf[0]+'"><span><span class="nm">'+subfieldName(d, sf[0])+'</span><div class="ds">'+deckName(d)+' ・ '+idxs.length+' '+l.unit+' ・ '+l.knownLine(kn, idxs.length)+(fl ? ' ・ '+l.failedLbl+' '+fl : '')+((idxs.length-kn-fl)>0 ? ' ・ '+l.stNew+' '+(idxs.length-kn-fl) : '')+'</div>'
+        + segBar(idxs.length, kn, fl) + '</span><span class="go">›</span></button>';
+    });
+  });
+  $("subfieldList").innerHTML = rows;
+  document.querySelectorAll("#subfieldList .chap-row").forEach(b=>b.addEventListener("click", ()=>openSubfield(b.dataset.d, b.dataset.sf)));
+}
+const LESSON_SUBFIELD = {
+ "trig-intro": "math:geometry", "sqrt-intro": "math:algebra", "log-intro": "math:algebra",
+ "limit-intro": "math:calculus", "diff-intro": "math:calculus", "diff-rules": "math:calculus",
+ "diff-functions": "math:calculus", "diff-apps": "math:calculus", "int-intro": "math:calculus", "int-apps": "math:calculus",
+ "digilogic-intro": "digilogic:found", "digilogic-comb1": "digilogic:comb", "digilogic-comb2": "digilogic:comb", "digilogic-seq1": "digilogic:seq",
+ "chem-ch1": "chem:general", "chem-ch2": "chem:theory", "chem-ch3": "chem:inorganic"
+};
+function openSubfield(d, sf){ curSub = {d: d, sf: sf}; renderSubfield(); show("subfield"); }
+function renderSubfield(){
+  if(!curSub) return;
+  const l = L(), d = curSub.d, sf = curSub.sf;
+  const idxs = subfieldIdxs(d, sf);
+  const kn = idxs.filter(i=>known.has(i)).length, fl = idxs.filter(i=>failed.has(i)).length;
+  $("subfieldTitle").textContent = subfieldName(d, sf);
+  $("subfieldCnt").textContent = kn + " / " + idxs.length;
+  $("subfieldSub").textContent = deckName(d) + " ・ " + idxs.length + " " + l.unit + " ・ " + l.knownLine(kn, idxs.length) + (fl ? " ・ " + l.failedLbl + " " + fl : "");
+  $("subfieldProg").innerHTML = segBar(idxs.length, kn, fl);
+  $("subUnitsHdr").textContent = l.unitsHdr || "Word units";
+  const e = (SUBFIELDS[d] || []).filter(x=>x[0]===sf)[0];
+  const urows = e ? e[1].map(u=>{
+    const ui = idxs.filter(i=>((TERMS[i].u || "general")===u));
+    return {u: u, idxs: ui, kn: ui.filter(i=>known.has(i)).length, fl: ui.filter(i=>failed.has(i)).length};
+  }) : [];
+  $("subUnitList").innerHTML = urows.map(r=>{
+    const tot = r.idxs.length;
+    return '<button class="chap-row" data-u="'+r.u+'"><span><span class="nm">'+unitName(d, r.u)+'</span><div class="ds">'+tot+' '+l.unit+' ・ '+l.knownLine(r.kn, tot)+(r.fl ? ' ・ '+l.failedLbl+' '+r.fl : '')+((tot-r.kn-r.fl)>0 ? ' ・ '+l.stNew+' '+(tot-r.kn-r.fl) : '')+'</div>'
+      + segBar(tot, r.kn, r.fl) + '</span><span class="go">›</span></button>';
+  }).join("");
+  document.querySelectorAll("#subUnitList .chap-row").forEach(b=>b.addEventListener("click", ()=>openUnit(d, b.dataset.u)));
+  const les = LESSONS.filter(x=>LESSON_SUBFIELD[x.id]===(d+":"+sf));
+  $("subLessons").innerHTML = les.length ? '<div class="grp">' + l.secLessons + '</div>' + les.map(lessonCardHTML).join("") : "";
+  document.querySelectorAll("#subLessons .lcard").forEach(b=>b.addEventListener("click", ()=>{ se("tap"); openLesson(b.dataset.lesson, "subfield"); }));
+}
+
 function renderSubjects(){
   const l = L();
   $("optShuffleLbl").textContent = l.optShuffle(optShuffle);
   $("optShuffle").classList.toggle("on", optShuffle);
   $("optUnknownLbl").textContent = l.optUnknown(optUnknown);
   $("optUnknown").classList.toggle("on", optUnknown);
-  $("subjectsTitle").textContent = deckName(curDeck);
-  $("deckChips").innerHTML = DECKS.map(d=>'<button class="fchip'+(d===curDeck?" active":"")+'" data-deck="'+d+'">'+deckName(d)+'</button>').join("");
-  document.querySelectorAll("#deckChips .fchip").forEach(b=>b.addEventListener("click", ()=>{ curDeck = b.dataset.deck; renderSubjects(); }));
-  $("grpModeRow").innerHTML = ["unit","level"].map(mo=>'<button class="fchip'+(settings.grpMode===mo?" active":"")+'" data-gm="'+mo+'">'+(mo==="unit"?l.grpUnit:l.grpLevel)+'</button>').join("");
-  document.querySelectorAll("#grpModeRow .fchip").forEach(b=>b.addEventListener("click", ()=>{ settings.grpMode = b.dataset.gm; saveSettings(); renderSubjects(); }));
-  const allRow = {ch:"deck:"+curDeck, nm:deckName(curDeck), ds:deckCount(curDeck)+" "+l.unit, idxs:DECKIDXS[curDeck]};
-  let rows;
-  if(settings.grpMode==="level"){
-    rows = [allRow].concat(levelRows(curDeck));
-  } else {
-    rows = [allRow].concat(groupedUnitRows(curDeck));
-  }
-  $("chapList").innerHTML = rows.map(r=>{
-    if(r.header) return '<div class="grp">' + r.header + '</div>';
-    const tot = r.idxs.length;
-    const kn  = r.idxs.filter(i=>known.has(i)).length;
-    const p = tot? Math.round(kn/tot*100):0;
-    const fl  = r.idxs.filter(i=>failed.has(i)).length;
-    return '<button class="chap-row" data-ch="'+r.ch+'"><span><span class="nm">'+r.nm+'</span><div class="ds">'+r.ds+' ・ '+l.knownLine(kn,tot)+(fl?' ・ '+l.failedLbl+' '+fl:'')+((tot-kn-fl)>0?' ・ '+l.stNew+' '+(tot-kn-fl):'')+'</div>'
-      + segBar(tot, kn, fl) + '</span><span class="go">›</span></button>';
-  }).join("");
-  document.querySelectorAll("#chapList .chap-row").forEach(b=>b.addEventListener("click", ()=>{
-    const ch = b.dataset.ch;
-    if(typeof ch==="string" && ch.indexOf("unit:")===0){ const p = ch.split(":"); openUnit(p[1], p[2]); }
-    else startStudy(ch);
-  }));
+  $("subjectsTitle").textContent = (l.tabs && l.tabs[1]) || "Subjects";
+  $("subjectsSub").textContent = "";
+  $("fieldList").innerHTML = '<div class="subj-grid">' + DECK_GROUPS.map(fieldCardHTML).join("") + '</div>';
+  document.querySelectorAll("#fieldList .subj").forEach(b=>b.addEventListener("click", ()=>openField(b.dataset.field)));
 }
 $("optShuffle").addEventListener("click", ()=>{ optShuffle=!optShuffle; saveSettings(); renderSubjects(); });
 $("optUnknown").addEventListener("click", ()=>{ optUnknown=!optUnknown; saveSettings(); renderSubjects(); });
@@ -10274,31 +10349,31 @@ ja:{tab:"設定",title:"設定",langGt:"言語",langLb:"表示言語",themeLb:"�
  unkLb:"覚えた以外だけ（初期値）",autoLb:"判定後に自動で次へ",animLb:"カードの回転アニメーション",bgLb:"背景アニメーション",goalLb:"1日の目標",
  dataGt:"データ",progLb:"学習の進捗",progVal:(k,t)=>"覚えた "+k+" / "+t+" 語",resetLb:"進捗リセット",reset:"リセット",
  resetConfirm:"覚えた記録を全部リセットしますか？",aboutGt:"このアプリについて",
- about:"STEM English v102<br>英語で理系を学ぶ人の単語カード。15のリスト、全6,534語。進捗はこの端末の中だけに保存されます。"},
+ about:"STEM English v103<br>英語で理系を学ぶ人の単語カード。15のリスト、全6,534語。進捗はこの端末の中だけに保存されます。"},
 ko:{tab:"설정",title:"설정",langGt:"언어",langLb:"표시 언어",themeLb:"테마",light:"라이트",dark:"다크",
  fontLb:"글자 크기",fsS:"작게",fsM:"보통",fsL:"크게",studyGt:"학습",qcountLb:"테스트 출제 수 (1회)",speakLb:"발음 자동 재생",seLb:"효과음",shufLb:"셔플 (기본값)",
  unkLb:"외운 단어 제외 (기본값)",autoLb:"판정 후 자동으로 다음으로",animLb:"카드 회전 애니메이션",bgLb:"배경 애니메이션",goalLb:"하루 목표",
  dataGt:"데이터",progLb:"학습 진도",progVal:(k,t)=>"외움 "+k+" / "+t+"개",resetLb:"진도 초기화",reset:"초기화",
  resetConfirm:"외운 기록을 전부 초기화할까요?",aboutGt:"이 앱에 대하여",
- about:"STEM English v102<br>영어로 이공계를 배우는 사람을 위한 단어 카드. 15개 리스트, 총 6,534개. 진도는 이 기기에만 저장됩니다."},
+ about:"STEM English v103<br>영어로 이공계를 배우는 사람을 위한 단어 카드. 15개 리스트, 총 6,534개. 진도는 이 기기에만 저장됩니다."},
 zh:{tab:"设置",title:"设置",langGt:"语言",langLb:"显示语言",themeLb:"主题",light:"浅色",dark:"深色",
  fontLb:"文字大小",fsS:"小",fsM:"中",fsL:"大",studyGt:"学习",qcountLb:"测试题数（每次）",speakLb:"自动播放发音",seLb:"音效",shufLb:"随机顺序（默认）",
  unkLb:"只看未掌握的（默认）",autoLb:"判定后自动下一张",animLb:"卡片翻转动画",bgLb:"背景动画",goalLb:"每日目标",
  dataGt:"数据",progLb:"学习进度",progVal:(k,t)=>"已掌握 "+k+" / "+t+" 个",resetLb:"重置进度",reset:"重置",
  resetConfirm:"要重置全部掌握记录吗？",aboutGt:"关于本应用",
- about:"STEM English v102<br>为用英语学习理工科的人准备的单词卡。15 个列表，共 6,534 个词。进度只保存在本设备中。"},
+ about:"STEM English v103<br>为用英语学习理工科的人准备的单词卡。15 个列表，共 6,534 个词。进度只保存在本设备中。"},
 tw:{tab:"設定",title:"設定",langGt:"語言",langLb:"顯示語言",themeLb:"主題",light:"淺色",dark:"深色",
  fontLb:"文字大小",fsS:"小",fsM:"中",fsL:"大",studyGt:"學習",qcountLb:"測試題數（每次）",speakLb:"自動播放發音",seLb:"音效",shufLb:"隨機順序（預設）",
  unkLb:"只看未掌握的（預設）",autoLb:"判定後自動下一張",animLb:"卡片翻轉動畫",bgLb:"背景動畫",goalLb:"每日目標",
  dataGt:"資料",progLb:"學習進度",progVal:(k,t)=>"已掌握 "+k+" / "+t+" 個",resetLb:"重置進度",reset:"重置",
  resetConfirm:"要重置全部掌握記錄嗎？",aboutGt:"關於本應用",
- about:"STEM English v102<br>為用英語學習理工科的人準備的單字卡。15 個列表，共 6,534 個詞。進度只保存在本裝置中。"},
+ about:"STEM English v103<br>為用英語學習理工科的人準備的單字卡。15 個列表，共 6,534 個詞。進度只保存在本裝置中。"},
 en:{tab:"Settings",title:"Settings",langGt:"Language",langLb:"Display language",themeLb:"Theme",light:"Light",dark:"Dark",
  fontLb:"Font size",fsS:"S",fsM:"M",fsL:"L",studyGt:"Study",qcountLb:"Questions per test",speakLb:"Auto-play pronunciation",seLb:"Sound effects",shufLb:"Shuffle (default)",
  unkLb:"Hide learned cards (default)",autoLb:"Auto-advance after answering",animLb:"Card flip animation",bgLb:"Background animation",goalLb:"Daily goal",
  dataGt:"Data",progLb:"Progress",progVal:(k,t)=>"Learned "+k+" / "+t,resetLb:"Reset progress",reset:"Reset",
  resetConfirm:"Reset all learned records?",aboutGt:"About",
- about:"STEM English v102<br>Word cards for studying science in English. 6,534 terms across 15 lists. Progress is stored only on this device."}
+ about:"STEM English v103<br>Word cards for studying science in English. 6,534 terms across 15 lists. Progress is stored only on this device."}
 };
 const LS_SET = "stem-english-settings";
 let settings = {theme:"light", font:"m", autoNext:true, anim:true, qcount:10, autoSpeak:true, se:true, grpMode:"unit"};
